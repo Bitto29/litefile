@@ -239,5 +239,71 @@ window.LITEFILE_DOCS = [
     sourceUrl: "https://www.scribd.com/document/1100515647/",
     drivePreviewUrl: "https://drive.google.com/file/d/130dVse25JSwZQTMNKTYp_UUsM3TGl00s/view?usp=drivesdk",
     password: "Educationblog24.com"
+  },
+
+  // Udvash question bank 2027
+  {
+    id: "udvash-physics-1st-2027",
+    title: "উদ্ভাস এইচএসসি প্রশ্নব্যাংক পদার্থবিজ্ঞান ১ম পত্র ২০২৭.pdf",
+    folder: "Udvash question bank 2027",
+    description: "পদার্থবিজ্ঞান ১ম পত্র",
+    embedUrl: "https://www.scribd.com/embeds/1104863976/content?start_page=1&view_mode=scroll&access_key=key-YUZEHQqR5Z2sa1dCJwMH",
+    sourceUrl: "https://www.scribd.com/document/1104863976/"
+  },
+  {
+    id: "udvash-physics-2nd-2027",
+    title: "উদ্ভাস এইচএসসি পদার্থবিজ্ঞান ২য় পত্র প্রশ্নব্যাংক ২০২৭.pdf",
+    folder: "Udvash question bank 2027",
+    description: "পদার্থবিজ্ঞান ২য় পত্র",
+    embedUrl: "https://www.scribd.com/embeds/1104864073/content?start_page=1&view_mode=scroll&access_key=key-zmfye6yA8Hn5L6epN5jy",
+    sourceUrl: "https://www.scribd.com/document/1104864073/"
+  },
+  {
+    id: "udvash-chemistry-1st-2027",
+    title: "উদ্ভাস এইচএসসি রসায়ন ১ম পত্র প্রশ্নব্যাংক ২০২৭.pdf",
+    folder: "Udvash question bank 2027",
+    description: "রসায়ন ১ম পত্র",
+    embedUrl: "https://www.scribd.com/embeds/1104866515/content?start_page=1&view_mode=scroll&access_key=key-yHbEOBPDoTI5LMXgEaV2",
+    sourceUrl: "https://www.scribd.com/document/1104866515/"
+  },
+  {
+    id: "udvash-chemistry-2nd-2027",
+    title: "উদ্ভাস এইচএসসি রসায়ন ২য় পত্র প্রশ্নব্যাংক ২০২৭.pdf",
+    folder: "Udvash question bank 2027",
+    description: "রসায়ন ২য় পত্র",
+    embedUrl: "https://www.scribd.com/embeds/1104954540/content?start_page=1&view_mode=scroll&access_key=key-xgAKrJTnlPL2dpJkhIQJ",
+    sourceUrl: "https://www.scribd.com/document/1104954540/"
+  },
+  {
+    id: "udvash-higher-math-1st-2027",
+    title: "উদ্ভাস এইচএসসি উচ্চতর গণিত ১ম পত্র প্রশ্নব্যাংক ২০২৭.pdf",
+    folder: "Udvash question bank 2027",
+    description: "উচ্চতর গণিত ১ম পত্র",
+    embedUrl: "https://www.scribd.com/embeds/1104952130/content?start_page=1&view_mode=scroll&access_key=key-kxPdok9dF78R99kXGGvN",
+    sourceUrl: "https://www.scribd.com/document/1104952130/"
+  },
+  {
+    id: "udvash-higher-math-2nd-2027",
+    title: "উদ্ভাস এইচএসসি উচ্চতর গণিত ২য় পত্র প্রশ্নব্যাংক ২০২৭.pdf",
+    folder: "Udvash question bank 2027",
+    description: "উচ্চতর গণিত ২য় পত্র",
+    embedUrl: "https://www.scribd.com/embeds/1104952228/content?start_page=1&view_mode=scroll&access_key=key-R0t7pjgmcHpMoOiDdb1Z",
+    sourceUrl: "https://www.scribd.com/document/1104952228/"
+  },
+  {
+    id: "udvash-zoology-2027",
+    title: "উদ্ভাস এইচএসসি জোলজি প্রশ্নব্যাংক ২০২৭.pdf",
+    folder: "Udvash question bank 2027",
+    description: "জোলজি",
+    embedUrl: "https://www.scribd.com/embeds/1104957019/content?start_page=1&view_mode=scroll&access_key=key-Adfz7qAjXUEMma9H40hV",
+    sourceUrl: "https://www.scribd.com/document/1104957019/"
+  },
+  {
+    id: "udvash-botany-2027",
+    title: "উদ্ভাস এইচএসসি বোটানি প্রশ্নব্যাংক ২০২৭.pdf",
+    folder: "Udvash question bank 2027",
+    description: "বোটানি",
+    embedUrl: "https://www.scribd.com/embeds/1104956880/content?start_page=1&view_mode=scroll&access_key=key-6MbkBETNOJgKZCgCmjtb",
+    sourceUrl: "https://www.scribd.com/document/1104956880/"
   }
 ];
