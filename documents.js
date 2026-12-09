@@ -179,6 +179,15 @@ window.LITEFILE_DOCS = [
     sourceUrl: "https://www.scribd.com/document/1097137355/Bangla-2nd-paper-supplement-2027-pdf#from_embed"
   },
 
+  {
+    id: "oneshot-biology-notebook-hamim-bhai",
+    title: "OneShot Biology Notebook by Hamim Bhai.pdf",
+    folder: "HSC Supplement 2027",
+    description: "Biology notebook by Hamim Bhai",
+    embedUrl: "https://www.scribd.com/embeds/1105473291/content?start_page=1&view_mode=scroll&access_key=key-1KJHgJyJkMtRuxFadSPg",
+    sourceUrl: "https://www.scribd.com/document/1105473291/OneShot-Biology-Notebook-by-Hamim-Bhai-pdf#from_embed"
+  },
+
   // ভার্সিটি ক প্রিপারেশন বুক ২০২৫-২৬
   {
     id: "varsity-ka-physics-1st-2025-26",
