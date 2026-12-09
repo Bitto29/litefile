@@ -182,7 +182,6 @@ window.LITEFILE_DOCS = [
   {
     id: "oneshot-biology-notebook-hamim-bhai",
     title: "OneShot Biology Notebook by Hamim Bhai.pdf",
-    folder: "HSC Supplement 2027",
     description: "Biology notebook by Hamim Bhai",
     embedUrl: "https://www.scribd.com/embeds/1105473291/content?start_page=1&view_mode=scroll&access_key=key-1KJHgJyJkMtRuxFadSPg",
     sourceUrl: "https://www.scribd.com/document/1105473291/OneShot-Biology-Notebook-by-Hamim-Bhai-pdf#from_embed"
