@@ -29,7 +29,7 @@ iframe:fullscreen{width:100vw;height:100vh;min-height:100vh}
 #zoom-controls button{width:36px;height:34px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
 #zoom-controls button:hover{border-color:var(--accent);color:var(--accent)}
 #zoom-controls button:disabled{opacity:.4;cursor:default}
-#zoom-controls #zoom-reset{width:52px;font-size:12px;font-weight:650}
+#zoom-controls #zoom-reset{width:36px;height:34px;padding:0;font-size:11px;font-weight:650}
 #zoom-level{min-width:43px;text-align:center;color:var(--text);font-size:12px;font-variant-numeric:tabular-nums}
 body.theater-mode #zoom-controls{right:auto;left:14px;bottom:14px}
 
@@ -169,12 +169,13 @@ function applyViewerZoom(){
  var stage=$("viewer-stage"),wrap=$("viewer-zoom-wrap"),frame=$("viewer");
  var width=stage.clientWidth,height=stage.clientHeight;
  var scaledWidth=Math.max(1,Math.round(width*viewerZoom));
- /* Only the iframe width changes. Its viewport height always stays equal to the viewer height. */
- frame.style.width=scaledWidth+"px";
+ /* Keep the iframe's internal viewport width fixed so Scribd does not reflow/recalculate its current page. Visually stretch only the X axis. */
+ frame.style.width=width+"px";
  frame.style.height=height+"px";
  frame.style.left=(viewerZoom<1?(width-scaledWidth)/2:0)+"px";
  frame.style.top="0px";
- frame.style.transform="none";
+ frame.style.transformOrigin="left top";
+ frame.style.transform="scaleX("+viewerZoom+")";
  wrap.style.width=Math.max(width,scaledWidth)+"px";
  wrap.style.height=height+"px";
  $("zoom-level").textContent=Math.round(viewerZoom*100)+"%";
