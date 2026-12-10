@@ -187,6 +187,14 @@ window.LITEFILE_DOCS = [
     sourceUrl: "https://www.scribd.com/document/1105473291/OneShot-Biology-Notebook-by-Hamim-Bhai-pdf#from_embed"
   },
 
+  {
+    id: "vector-physics-bhai",
+    title: "Vector Physics Bhai.pdf",
+    description: "Vector Physics",
+    embedUrl: "https://www.scribd.com/embeds/1105861551/content?start_page=1&view_mode=scroll&access_key=key-ZZ8wVjEdPsoMaWrNtmTg",
+    sourceUrl: "https://www.scribd.com/document/1105861551/Vector-Physics-Bhai-pdf#from_embed"
+  },
+
   // ভার্সিটি ক প্রিপারেশন বুক ২০২৫-২৬
   {
     id: "varsity-ka-physics-1st-2025-26",
