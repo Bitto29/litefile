@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1216">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.svg">
-<title>LiteFile</title>
+<title>File29</title>
 <style>
 :root{
   color-scheme:dark;
@@ -67,8 +67,8 @@ h1{margin:0 0 6px;font-size:28px;line-height:1.2;font-weight:700;overflow-wrap:a
 <body>
 <header>
   <div class="bar">
-    <span class="logo" aria-hidden="true">L</span>
-    <a class="brand" href="index.html">LiteFile</a>
+    <span class="logo" aria-hidden="true">F</span>
+    <a class="brand" href="index.html">File29</a>
   </div>
 </header>
 <main>
@@ -98,7 +98,7 @@ function norm(s){return String(s||"").toLowerCase()}
 function matches(d,q){return norm(d.title+" "+(d.description||"")+" "+(d.folder||"")).indexOf(q)!==-1}
 function shareUrl(d){return new URL("reader.html?id="+encodeURIComponent(d.id),location.href).href}
 function share(d){
-  var url=shareUrl(d),data={title:d.title,text:"Read "+d.title+" on LiteFile",url:url};
+  var url=shareUrl(d),data={title:d.title,text:"Read "+d.title+" on File29",url:url};
   if(navigator.share){navigator.share(data).catch(function(e){if(e.name!=="AbortError")copy(url)})}else copy(url)
 }
 function copy(url){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){alert("Share link copied")}).catch(function(){prompt("Copy link:",url)})}else prompt("Copy link:",url)}
@@ -134,7 +134,7 @@ function render(){
     $("heading").textContent=name;
     $("description").textContent=plural(all.length,"document");
     $("q").placeholder="Search in this folder";
-    document.title=name+" · LiteFile";
+    document.title=name+" · File29";
     $("items").innerHTML=entries.length
       ?'<div class="list">'+entries.map(function(d){return docRow(d,{driveTools:name===DRIVE_FOLDER})}).join("")+'</div>'
       :'<div class="empty">'+(all.length?'No match for "'+esc(state.q)+'".':'No documents in this folder yet.')+'</div>';
@@ -146,7 +146,7 @@ function render(){
   $("heading").textContent="Library";
   $("description").textContent=plural(names.length,"folder")+" · "+plural(docs.length,"document");
   $("q").placeholder="Search";
-  document.title="LiteFile";
+  document.title="File29";
   if(q){
     var found=docs.filter(function(d){return matches(d,q)});
     $("items").innerHTML=found.length
