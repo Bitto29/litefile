@@ -160,14 +160,14 @@ function render(){
     if(b.id===priority)return 1;
     return 0;
   });
-  if(standalone.length){
-    out+='<h2 class="label">Books</h2><div class="list">'+standalone.map(function(d){return docRow(d)}).join("")+'</div>';
-  }
   if(names.length){
-    out+=(standalone.length?'<div class="gap"></div>':'')+'<h2 class="label">Folders</h2><div class="grid">'+names.map(function(name){
+    out+='<h2 class="label">Folders</h2><div class="grid">'+names.map(function(name){
       var count=0;for(var i=0;i<docs.length;i++)if(docs[i].folder===name)count++;
       return '<button class="folder" type="button" data-folder="'+esc(name)+'"><span class="ico">'+ICON_FOLDER+'</span><span class="f-main"><span class="f-name">'+esc(name)+'</span><span class="f-count">'+plural(count,"document")+'</span></span></button>';
     }).join("")+'</div>';
+  }
+  if(standalone.length){
+    out+=(names.length?'<div class="gap"></div>':'')+'<h2 class="label">Books</h2><div class="list">'+standalone.map(function(d){return docRow(d)}).join("")+'</div>';
   }
   if(!out)out='<div class="empty">No documents yet. Add some in documents.js.</div>';
   $("items").innerHTML=out;
