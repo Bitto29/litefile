@@ -3,87 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101820">
+<meta name="theme-color" content="#0f1216">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.svg">
-
 <title>LiteFile</title>
 <style>
-:root{color-scheme:dark;--bg:#101820;--surface:#18232d;--line:#2a3945;--text:#e8edf1;--muted:#94a2ad;--accent:#a8d5c8;font-family:Arial,Helvetica,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,a{font:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-header{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(18px,calc((100% - 940px)/2));gap:12px}header strong{font-size:20px}header span{font-size:13px;color:var(--muted)}
-main{width:min(940px,100%);margin:0 auto;padding:30px 20px 50px}.crumb{margin-bottom:24px;color:var(--muted);font-size:13px}
-h1{margin:0 0 7px;font-size:28px;font-weight:650}.sub{margin:0 0 25px;color:var(--muted);font-size:15px}
-.list{border-top:1px solid var(--line)}.row{min-height:76px;padding:12px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px}
-.folder-icon,.file-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:9px;background:#22313c;color:var(--accent)}
-.folder-icon svg,.file-icon svg,.share svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.item-main{min-width:0;flex:1}.item-title{overflow:hidden;font-size:16px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}.item-sub{margin-top:5px;color:var(--muted);font-size:13px}
-.open{display:block;width:100%;border:0;background:none;color:var(--text);text-align:left;cursor:pointer;padding:0;min-width:0;flex:1;text-decoration:none}
-.share{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}.share:hover{border-color:var(--accent);color:var(--accent)}
-.folder-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);text-decoration:none;font-size:14px}
-.empty{padding:26px 14px;color:var(--muted);font-size:14px}
- .extra-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:9px}.drive-preview{color:var(--accent);font-size:13px;text-decoration:none}.drive-preview:hover{text-decoration:underline}.copy-password{padding:0;border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer}.copy-password:hover{color:var(--accent)}
-@media(max-width:600px){header{height:58px}main{padding:24px 14px 40px}h1{font-size:26px}.row{padding:11px 7px;gap:11px}.item-title{font-size:15px}}
+:root{
+  color-scheme:dark;
+  --bg:#0f1216;--card:#171b21;--line:#252b33;--text:#e9edf1;--muted:#8d97a2;--accent:#3b82f6;
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Nirmala UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.45}
+button,a,input{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line);background:var(--bg)}
+.bar{width:min(900px,100%);margin:0 auto;height:56px;padding:0 20px;display:flex;align-items:center;gap:10px}
+.logo{width:28px;height:28px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.brand{font-size:18px;font-weight:700;color:var(--text);text-decoration:none}
+main{width:min(900px,100%);margin:0 auto;padding:28px 20px 56px}
+h1{margin:0 0 6px;font-size:28px;line-height:1.2;font-weight:700;overflow-wrap:anywhere}
+.sub{margin:0 0 20px;color:var(--muted);font-size:15px}
+.search{position:relative;margin-bottom:24px}
+.search input{width:100%;height:48px;padding:0 44px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:16px}
+.search input::placeholder{color:#69737e}
+.search input:focus{outline:none;border-color:var(--accent)}
+.clear{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.label{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.back{display:inline-block;margin:0 0 16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);text-decoration:none;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.folder{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);text-align:left;cursor:pointer}
+.folder:hover{border-color:var(--accent)}
+.ico{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:8px;background:#1d2a3d;color:var(--accent)}
+.ico svg,.share svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f-main{min-width:0;flex:1}
+.f-name{display:block;font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.f-count{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+.list{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);content-visibility:auto;contain-intrinsic-size:auto 72px}
+.item-main{min-width:0;flex:1}
+.open{display:block;color:var(--text);text-decoration:none}
+.open:hover .item-title{color:var(--accent)}
+.item-title{font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.item-sub{margin-top:3px;color:var(--muted);font-size:13px}
+.where{margin-top:3px;color:var(--accent);font-size:12.5px}
+.tools{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.tools a{color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.tools button{padding:0;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.share{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);cursor:pointer}
+.share:hover{border-color:var(--accent);color:var(--accent)}
+.empty{padding:28px 14px;border:1px dashed var(--line);border-radius:10px;text-align:center;color:var(--muted);font-size:14.5px}
+.gap{height:22px}
+@media(max-width:640px){
+  .grid{grid-template-columns:1fr}
+  main{padding:22px 14px 44px}
+  .bar{padding:0 14px}
+  h1{font-size:24px}
+}
 </style>
 </head>
 <body>
-<header><strong>LiteFile</strong><span>Personal document library</span></header>
+<header>
+  <div class="bar">
+    <span class="logo" aria-hidden="true">L</span>
+    <a class="brand" href="index.html">LiteFile</a>
+  </div>
+</header>
 <main>
-<div class="crumb">MY LIBRARY</div>
-<a class="folder-back" id="folderBack" href="index.html" hidden><span aria-hidden="true">←</span> Folders</a>
-<h1 id="heading">Folders</h1>
-<p class="sub" id="description">Choose a folder to see its documents.</p>
-<div class="list" id="items"></div>
+  <a class="back" id="folderBack" href="index.html" hidden>← All folders</a>
+  <h1 id="heading">Library</h1>
+  <p class="sub" id="description"></p>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search" aria-label="Search">
+    <button class="clear" id="clear" type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div id="items"></div>
 </main>
-<script src="documents.js?v=20261208"></script>
+<script src="documents.js?v=20261210"></script>
 <script>
 (function(){
 "use strict";
 var docs=Array.isArray(window.LITEFILE_DOCS)?window.LITEFILE_DOCS:[];
 var $=function(id){return document.getElementById(id)};
+var DRIVE_FOLDER="ভার্সিটি ক প্রিপারেশন বুক ২০২৫-২৬";
+var FOLDER_ORDER=["Meditricks","QPS","Udvash question bank 2027",DRIVE_FOLDER,"HSC Supplement 2027","HSC Supplement 2026"];
+var state={folder:null,q:""};
+var timer=0;
+
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function plural(n,w){return n+" "+w+(n===1?"":"s")}
+function norm(s){return String(s||"").toLowerCase()}
+function matches(d,q){return norm(d.title+" "+(d.description||"")+" "+(d.folder||"")).indexOf(q)!==-1}
 function shareUrl(d){return new URL("reader.html?id="+encodeURIComponent(d.id),location.href).href}
 function share(d){
-var url=shareUrl(d),data={title:d.title,text:"Read "+d.title+" in LiteFile",url:url};
-if(navigator.share){navigator.share(data).catch(function(e){if(e.name!=="AbortError")copy(url)})}else copy(url)
+  var url=shareUrl(d),data={title:d.title,text:"Read "+d.title+" on LiteFile",url:url};
+  if(navigator.share){navigator.share(data).catch(function(e){if(e.name!=="AbortError")copy(url)})}else copy(url)
 }
 function copy(url){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){alert("Share link copied")}).catch(function(){prompt("Copy link:",url)})}else prompt("Copy link:",url)}
-function folders(){
-$("folderBack").hidden=true;$("heading").textContent="Folders";$("description").textContent="Choose a folder to see its documents.";
-var folderOrder=["Meditricks","QPS","Udvash question bank 2027","ভার্সিটি ক প্রিপারেশন বুক ২০২৫-২৬","HSC Supplement 2027","HSC Supplement 2026"];var names=Array.from(new Set(docs.filter(function(d){return !!d.folder}).map(function(d){return d.folder}))).sort(function(a,b){var ai=folderOrder.indexOf(a),bi=folderOrder.indexOf(b);if(ai!==-1||bi!==-1){if(ai===-1)return 1;if(bi===-1)return -1;return ai-bi;}return a.localeCompare(b);});
-$("items").innerHTML=names.length?names.map(function(name){
-var count=docs.filter(function(d){return(d.folder||"Unsorted")===name}).length;
-return '<div class="row"><div class="folder-icon"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H10l2 2h7.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></div><button class="open item-main" data-folder="'+esc(name)+'"><div class="item-title">'+esc(name)+'</div><div class="item-sub">'+count+' '+(count===1?"document":"documents")+'</div></button></div>'
-}).join(""):'<div class="empty">No folders yet. Add documents in documents.js.</div>';
-var standalone=docs.filter(function(d){return !d.folder});
-if(standalone.length){
-  var rows=standalone.map(function(d){
-    return '<div class="row"><div class="file-icon"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6M9 16h6"/></svg></div><a class="open item-main" href="reader.html?id='+encodeURIComponent(d.id)+'"><div class="item-title">'+esc(d.title)+'</div></a></div>';
-  }).join("");
-  $("items").innerHTML += '<div class="standalone-list">'+rows+'</div>';
+
+var ICON_FOLDER='<svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H10l2 2h7.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>';
+var ICON_FILE='<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6M9 16h6"/></svg>';
+var ICON_SHARE='<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>';
+
+function folderNames(){
+  var names=Array.from(new Set(docs.filter(function(d){return !!d.folder}).map(function(d){return d.folder})));
+  return names.sort(function(a,b){
+    var ai=FOLDER_ORDER.indexOf(a),bi=FOLDER_ORDER.indexOf(b);
+    if(ai!==-1||bi!==-1){if(ai===-1)return 1;if(bi===-1)return -1;return ai-bi}
+    return a.localeCompare(b)
+  });
 }
+function docRow(d,opts){
+  opts=opts||{};
+  var sub=opts.showFolder&&d.folder?'<div class="where">'+esc(d.folder)+'</div>':(d.description?'<div class="item-sub">'+esc(d.description)+'</div>':'');
+  var tools=opts.driveTools&&d.drivePreviewUrl
+    ?'<div class="tools"><a href="'+esc(d.drivePreviewUrl)+'" target="_blank" rel="noopener">Google Drive Preview ↗</a><button type="button" data-password="'+esc(d.password||"")+'">Copy password</button></div>'
+    :'';
+  return '<div class="row"><span class="ico">'+ICON_FILE+'</span><div class="item-main"><a class="open" href="reader.html?id='+encodeURIComponent(d.id)+'"><div class="item-title">'+esc(d.title)+'</div>'+sub+'</a>'+tools+'</div><button class="share" type="button" data-share="'+esc(d.id)+'" aria-label="Share" title="Share">'+ICON_SHARE+'</button></div>';
 }
-function folder(name){
-$("folderBack").hidden=false;$("heading").textContent=name;$("description").textContent="Documents in this folder.";
-$("folderBack").href="index.html";
-var entries=docs.filter(function(d){return d.folder===name});
-var showDriveTools=name==="ভার্সিটি ক প্রিপারেশন বুক ২০২৫-২৬";
-$("items").innerHTML=entries.length?entries.map(function(d){
-var tools=showDriveTools&&d.drivePreviewUrl
-?'<div style="display:flex;gap:14px;align-items:center;flex-wrap:nowrap;white-space:nowrap;margin-top:8px"><a href="'+esc(d.drivePreviewUrl)+'" target="_blank" rel="noopener" style="color:var(--accent);font-size:12px;text-decoration:underline;text-underline-offset:3px">Google Drive Preview ↗</a><button type="button" data-password="'+esc(d.password||"")+'" style="flex:0 0 auto;padding:0;border:0;background:none;color:var(--muted);font-size:11px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer">Copy password</button></div>'
-:'';
-return '<div class="row"><div class="file-icon"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6M9 16h6"/></svg></div><div class="item-main" style="min-width:0;flex:1;width:100%"><a class="open" href="reader.html?id='+encodeURIComponent(d.id)+'"><div class="item-title">'+esc(d.title)+'</div><div class="item-sub">'+esc(d.description||"Open document")+'</div></a>'+tools+'</div><button class="share" data-share="'+esc(d.id)+'" aria-label="Share '+esc(d.title)+'" title="Share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></button></div>'
-}).join(""):'<div class="empty">No documents in this folder yet.</div>';
+function render(){
+  var q=norm(state.q.trim()),out="";
+  $("clear").hidden=!state.q;
+  if(state.folder){
+    var name=state.folder;
+    var all=docs.filter(function(d){return d.folder===name});
+    var entries=q?all.filter(function(d){return matches(d,q)}):all;
+    $("folderBack").hidden=false;
+    $("heading").textContent=name;
+    $("description").textContent=plural(all.length,"document");
+    $("q").placeholder="Search in this folder";
+    document.title=name+" · LiteFile";
+    $("items").innerHTML=entries.length
+      ?'<div class="list">'+entries.map(function(d){return docRow(d,{driveTools:name===DRIVE_FOLDER})}).join("")+'</div>'
+      :'<div class="empty">'+(all.length?'No match for "'+esc(state.q)+'".':'No documents in this folder yet.')+'</div>';
+    return;
+  }
+  var names=folderNames();
+  var standalone=docs.filter(function(d){return !d.folder});
+  $("folderBack").hidden=true;
+  $("heading").textContent="Library";
+  $("description").textContent=plural(names.length,"folder")+" · "+plural(docs.length,"document");
+  $("q").placeholder="Search";
+  document.title="LiteFile";
+  if(q){
+    var found=docs.filter(function(d){return matches(d,q)});
+    $("items").innerHTML=found.length
+      ?'<h2 class="label">'+plural(found.length,"result")+'</h2><div class="list">'+found.map(function(d){return docRow(d,{showFolder:true})}).join("")+'</div>'
+      :'<div class="empty">No match for "'+esc(state.q)+'".</div>';
+    return;
+  }
+  if(names.length){
+    out+='<h2 class="label">Folders</h2><div class="grid">'+names.map(function(name){
+      var count=0;for(var i=0;i<docs.length;i++)if(docs[i].folder===name)count++;
+      return '<button class="folder" type="button" data-folder="'+esc(name)+'"><span class="ico">'+ICON_FOLDER+'</span><span class="f-main"><span class="f-name">'+esc(name)+'</span><span class="f-count">'+plural(count,"document")+'</span></span></button>';
+    }).join("")+'</div>';
+  }
+  if(standalone.length){
+    out+=(names.length?'<div class="gap"></div>':'')+'<h2 class="label">Other documents</h2><div class="list">'+standalone.map(function(d){return docRow(d)}).join("")+'</div>';
+  }
+  if(!out)out='<div class="empty">No documents yet. Add some in documents.js.</div>';
+  $("items").innerHTML=out;
+}
+function openFolder(name){
+  state.folder=name;state.q="";$("q").value="";
+  history.replaceState(null,"","#folder="+encodeURIComponent(name));
+  render();window.scrollTo(0,0);
+}
+function goHome(){
+  state.folder=null;state.q="";$("q").value="";
+  history.replaceState(null,"",location.pathname+location.search);
+  render();window.scrollTo(0,0);
 }
 $("items").addEventListener("click",function(e){
-var f=e.target.closest("[data-folder]"),s=e.target.closest("[data-share]"),p=e.target.closest("[data-password]");
-if(f){folder(f.getAttribute("data-folder"));history.replaceState(null,"","#folder="+encodeURIComponent(f.getAttribute("data-folder")))}
-if(s){var d=docs.find(function(x){return x.id===s.getAttribute("data-share")});if(d)share(d)}
-if(p){var password=p.getAttribute("data-password");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(password).then(function(){p.textContent="Copied!";setTimeout(function(){p.textContent="Copy Password"},1800)}).catch(function(){prompt("Copy password:",password)})}else{prompt("Copy password:",password)}}
+  var f=e.target.closest("[data-folder]"),s=e.target.closest("[data-share]"),p=e.target.closest("[data-password]");
+  if(f){openFolder(f.getAttribute("data-folder"));return}
+  if(s){var d=docs.find(function(x){return x.id===s.getAttribute("data-share")});if(d)share(d);return}
+  if(p){
+    var password=p.getAttribute("data-password");
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(password).then(function(){p.textContent="Copied!";setTimeout(function(){p.textContent="Copy password"},1800)}).catch(function(){prompt("Copy password:",password)})
+    }else{prompt("Copy password:",password)}
+  }
 });
-$("folderBack").addEventListener("click",function(e){e.preventDefault();history.replaceState(null,"",location.pathname+location.search);folders()});
+$("folderBack").addEventListener("click",function(e){e.preventDefault();goHome()});
+$("q").addEventListener("input",function(){
+  var v=this.value;state.q=v;$("clear").hidden=!v;
+  clearTimeout(timer);timer=setTimeout(render,120);
+});
+$("clear").addEventListener("click",function(){state.q="";$("q").value="";render();$("q").focus()});
 var m=location.hash.match(/^#folder=(.*)$/);
-if(m){var name=decodeURIComponent(m[1]);if(docs.some(function(d){return d.folder===name}))folder(name);else folders()}else folders();
+if(m){
+  var fname=decodeURIComponent(m[1]);
+  if(docs.some(function(d){return d.folder===fname}))state.folder=fname;
+}
+render();
 }());
 </script>
 </body>
