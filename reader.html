@@ -22,8 +22,15 @@
 .pagebar button{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
 iframe{display:block;width:100%;height:calc(100dvh - 60px);min-height:240px;border:0;background:#fff}
 iframe:fullscreen{width:100vw;height:100vh;min-height:100vh}
-#viewer-stage{position:relative;width:100%;height:calc(100dvh - 60px);min-height:240px;display:flex;align-items:stretch;justify-content:center;background:var(--bg)}
-#viewer-stage iframe{height:100%;min-height:0}
+#viewer-stage{position:relative;width:100%;height:calc(100dvh - 60px);min-height:240px;display:block;overflow:auto;background:var(--bg);overscroll-behavior:contain}
+#viewer-zoom-wrap{position:relative;flex:0 0 auto;min-width:100%;min-height:100%}
+#viewer-stage iframe{position:absolute;left:0;top:0;height:100%;min-height:0;transform-origin:top left}
+#zoom-controls{position:fixed;z-index:1090;right:14px;bottom:14px;display:flex;align-items:center;gap:6px;padding:6px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(16,24,32,.94);box-shadow:0 5px 20px rgba(0,0,0,.28);backdrop-filter:blur(8px)}
+#zoom-controls button{width:36px;height:34px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
+#zoom-controls button:hover{border-color:var(--accent);color:var(--accent)}
+#zoom-level{min-width:43px;text-align:center;color:var(--text);font-size:12px;font-variant-numeric:tabular-nums}
+body.theater-mode #zoom-controls{right:auto;left:14px;bottom:14px}
+
 body.theater-mode{background:var(--bg);padding-top:0}
 body.theater-mode .top{display:flex;position:fixed;z-index:1100;right:14px;bottom:14px;width:auto;height:42px;margin:0;gap:7px}
 body.theater-mode .top #back,body.theater-mode .top #title,body.theater-mode .top #share,body.theater-mode .top #fullscreen{display:none}
@@ -109,7 +116,8 @@ iframe{height:calc(100dvh - 69px);min-height:220px}
 <button class="icon-btn" id="pin-clip" aria-label="Pin a PDF clip" title="Desktop: capture this tab. Phone: choose a screenshot to crop"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M8 8h8v8H8z"/></svg></button>
 <button class="icon-btn" id="fullscreen" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg></button>
 </div>
-<div id="viewer-stage"><iframe id="viewer" title="Document" allowfullscreen></iframe></div>
+<div id="viewer-stage"><div id="viewer-zoom-wrap"><iframe id="viewer" title="Document" allowfullscreen></iframe></div></div>
+<div id="zoom-controls" aria-label="Viewer zoom controls"><button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><span id="zoom-level">100%</span><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button></div>
 <div id="clip-overlay" aria-label="Drag to capture a PDF area"><div id="clip-selection"></div></div>
 <div id="clip-help">Drag over the question or answer to pin it · Press Esc to cancel</div>
 <input id="clip-file-input" type="file" accept="image/*" aria-label="Choose a screenshot">
@@ -154,6 +162,19 @@ $("title").textContent=doc.title;
 var ratio=Number(doc.aspectRatio)||0.707;
 if(!Number.isFinite(ratio)||ratio<0.35||ratio>2.5)ratio=0.707;
 document.documentElement.style.setProperty("--page-ratio",String(Math.min(ratio*1.2,1.05)));
+var viewerZoom=1;
+function applyViewerZoom(){
+ var stage=$("viewer-stage"),wrap=$("viewer-zoom-wrap"),frame=$("viewer");
+ var width=stage.clientWidth,height=stage.clientHeight;
+ frame.style.width=width+"px";frame.style.height=height+"px";
+ frame.style.transform="scale("+viewerZoom+")";
+ wrap.style.width=(width*viewerZoom)+"px";wrap.style.height=(height*viewerZoom)+"px";
+ $("zoom-level").textContent=Math.round(viewerZoom*100)+"%";
+ $("zoom-out").disabled=viewerZoom<=0.6;$("zoom-in").disabled=viewerZoom>=2.5;
+}
+$("zoom-in").addEventListener("click",function(){viewerZoom=Math.min(2.5,Math.round((viewerZoom+0.1)*10)/10);applyViewerZoom();});
+$("zoom-out").addEventListener("click",function(){viewerZoom=Math.max(0.6,Math.round((viewerZoom-0.1)*10)/10);applyViewerZoom();});
+window.addEventListener("resize",applyViewerZoom);
 function loadPage(value){
 var n=Math.floor(Number(value));
 if(!Number.isFinite(n)||n<1){alert("Enter a valid page number.");return}
@@ -456,6 +477,7 @@ window.addEventListener("resize",function(){
 });
 try{var saved=sessionStorage.getItem(PIN_KEY);if(saved){var parsed=JSON.parse(saved);if(parsed&&typeof parsed.image==="string"&&parsed.image.indexOf("data:image/")===0)showPinnedClip(parsed);}}catch(e){}
 loadPage(page);
+applyViewerZoom();
 }());
 </script>
 </body>
