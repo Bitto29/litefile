@@ -29,7 +29,7 @@ iframe:fullscreen{width:100vw;height:100vh;min-height:100vh}
 #zoom-controls button{width:36px;height:34px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
 #zoom-controls button:hover{border-color:var(--accent);color:var(--accent)}
 #zoom-controls button:disabled{opacity:.4;cursor:default}
-#zoom-controls #zoom-reset{width:36px;height:34px;padding:0;font-size:11px;font-weight:650}
+#zoom-controls #zoom-reset{width:36px;height:34px;padding:0;display:grid;place-items:center}#zoom-controls #zoom-reset svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #zoom-level{min-width:43px;text-align:center;color:var(--text);font-size:12px;font-variant-numeric:tabular-nums}
 body.theater-mode #zoom-controls{right:auto;left:14px;bottom:14px}
 
@@ -119,7 +119,7 @@ iframe{height:calc(100dvh - 69px);min-height:220px}
 <button class="icon-btn" id="fullscreen" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg></button>
 </div>
 <div id="viewer-stage"><div id="viewer-zoom-wrap"><iframe id="viewer" title="Document" allowfullscreen></iframe></div></div>
-<div id="zoom-controls" aria-label="Viewer zoom controls"><button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="zoom-reset" type="button" aria-label="Reset zoom to 100 percent" title="Back to 100%">100%</button><span id="zoom-level">100%</span><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button></div>
+<div id="zoom-controls" aria-label="Viewer zoom controls"><button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="zoom-reset" type="button" aria-label="Reset zoom to 100 percent" title="Back to 100%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg></button><span id="zoom-level">100%</span><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button></div>
 <div id="clip-overlay" aria-label="Drag to capture a PDF area"><div id="clip-selection"></div></div>
 <div id="clip-help">Drag over the question or answer to pin it · Press Esc to cancel</div>
 <input id="clip-file-input" type="file" accept="image/*" aria-label="Choose a screenshot">
@@ -169,13 +169,12 @@ function applyViewerZoom(){
  var stage=$("viewer-stage"),wrap=$("viewer-zoom-wrap"),frame=$("viewer");
  var width=stage.clientWidth,height=stage.clientHeight;
  var scaledWidth=Math.max(1,Math.round(width*viewerZoom));
- /* Keep the iframe's internal viewport width fixed so Scribd does not reflow/recalculate its current page. Visually stretch only the X axis. */
- frame.style.width=width+"px";
+ /* Restore the earlier width-based iframe resizing behavior. */
+ frame.style.width=scaledWidth+"px";
  frame.style.height=height+"px";
  frame.style.left=(viewerZoom<1?(width-scaledWidth)/2:0)+"px";
  frame.style.top="0px";
- frame.style.transformOrigin="left top";
- frame.style.transform="scaleX("+viewerZoom+")";
+ frame.style.transform="none";
  wrap.style.width=Math.max(width,scaledWidth)+"px";
  wrap.style.height=height+"px";
  $("zoom-level").textContent=Math.round(viewerZoom*100)+"%";
