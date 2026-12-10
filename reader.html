@@ -167,8 +167,10 @@ function applyViewerZoom(){
  var stage=$("viewer-stage"),wrap=$("viewer-zoom-wrap"),frame=$("viewer");
  var width=stage.clientWidth,height=stage.clientHeight;
  frame.style.width=width+"px";frame.style.height=height+"px";
+ frame.style.left=(viewerZoom<1?(width-width*viewerZoom)/2:0)+"px";
+ frame.style.top=(viewerZoom<1?(height-height*viewerZoom)/2:0)+"px";
  frame.style.transform="scale("+viewerZoom+")";
- wrap.style.width=(width*viewerZoom)+"px";wrap.style.height=(height*viewerZoom)+"px";
+ wrap.style.width=Math.max(width,width*viewerZoom)+"px";wrap.style.height=Math.max(height,height*viewerZoom)+"px";
  $("zoom-level").textContent=Math.round(viewerZoom*100)+"%";
  $("zoom-out").disabled=viewerZoom<=0.6;$("zoom-in").disabled=viewerZoom>=2.5;
 }
