@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1216">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.svg">
-<title>LiteFile Reader</title>
+<title>File29 Reader</title>
 <style>
 :root{color-scheme:dark;--bg:#0f1216;--surface:#171b21;--line:#252b33;--text:#e9edf1;--muted:#8d97a2;--accent:#3b82f6;font-family:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text)}body{padding:10px 12px 0;overflow:hidden}
@@ -159,7 +159,7 @@ var PIN_KEY="litefile:pinned-clip:v1";
 var captureStream=null,captureVideo=null,selecting=false,dragStart=null;
 var clipData=null,clipZoom=1,clipPanX=0,clipPanY=0,clipPdfUrl=null;
 if(!doc){$("title").textContent="Document not found";$("viewer").hidden=true;$("page").disabled=true;$("go").disabled=true;$("pin-clip").disabled=true;return}
-document.title=doc.title+" · LiteFile";
+document.title=doc.title+" · File29";
 $("title").textContent=doc.title;
 var ratio=Number(doc.aspectRatio)||0.707;
 if(!Number.isFinite(ratio)||ratio<0.35||ratio>2.5)ratio=0.707;
@@ -194,7 +194,7 @@ catch(e){alert("Could not open that page.")}
 }
 function share(){
 var url=location.href;
-var data={title:doc.title,text:"Read "+doc.title+" in LiteFile",url:url};
+var data={title:doc.title,text:"Read "+doc.title+" in File29",url:url};
 if(navigator.share){navigator.share(data).catch(function(e){if(e.name!=="AbortError")copy(url)})}else copy(url)
 }
 function copy(url){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){alert("Link copied")}).catch(function(){prompt("Copy link:",url)})}else prompt("Copy link:",url)}
