@@ -189,7 +189,7 @@ if(navigator.share){navigator.share(data).catch(function(e){if(e.name!=="AbortEr
 function copy(url){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){alert("Link copied")}).catch(function(){prompt("Copy link:",url)})}else prompt("Copy link:",url)}
 $("back").addEventListener("click",function(){location.href="index.html#folder="+encodeURIComponent(doc.folder||"Unsorted")});
 $("share").addEventListener("click",share);
-function setTheater(enabled){document.body.classList.toggle("theater-mode",enabled);$("theater").setAttribute("aria-label",enabled?"Exit theater mode":"Theater mode");$("theater").title=enabled?"Exit theater mode":"Theater mode";}
+function setTheater(enabled){document.body.classList.toggle("theater-mode",enabled);$("theater").setAttribute("aria-label",enabled?"Exit theater mode":"Theater mode");$("theater").title=enabled?"Exit theater mode":"Theater mode";requestAnimationFrame(applyViewerZoom);}
 $("theater").addEventListener("click",function(){setTheater(!document.body.classList.contains("theater-mode"));});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(selecting)cancelClipSelection();else if(document.body.classList.contains("theater-mode"))setTheater(false);}});
 $("fullscreen").addEventListener("click",function(){var frame=$("viewer");var fn=frame.requestFullscreen||frame.webkitRequestFullscreen;if(fn){var result=fn.call(frame);if(result&&result.catch)result.catch(function(){alert("Fullscreen is not supported by this browser.")})}});
